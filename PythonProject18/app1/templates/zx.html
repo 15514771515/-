@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>用户登录</title>
+  <link rel="stylesheet" href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}">
+  <style>
+    body{
+        background-color:#DFE1E5;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary border">
+  <div class="container">
+    <a class="navbar-brand" href="#"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/index/">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/sen/">发布博客</a>
+                </li>
+                <!--        <li class="nav-item dropdown">-->
+                <!--          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">-->
+                <!--            Dropdown-->
+                <!--          </a>-->
+                <!--          <ul class="dropdown-menu">-->
+                <!--            <li><a class="dropdown-item" href="#">Action</a></li>-->
+                <!--            <li><a class="dropdown-item" href="#">Another action</a></li>-->
+                <!--            <li><hr class="dropdown-divider"></li>-->
+                <!--            <li><a class="dropdown-item" href="#">Something else here</a></li>-->
+                <!--          </ul>-->
+                <!--        </li>-->
+                <!--        <li class="nav-item">-->
+                <!--          <a class="nav-link disabled" aria-disabled="true">Disabled</a>-->
+                <!--        </li>-->
+            </ul>
+            <form class="d-flex" role="search">
+                <!--        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>-->
+
+                <a href="/cen/" class="btn btn-outline-primary">个人主页</a>
+            </form>
+        </div>
+  </div>
+</nav>
+
+<main class="container mt-3"
+      style="background-color:white;height:800px;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+    <div><a href="/zx/">返回</a></div>
+    <div style="color:orange">{{ms}}</div>
+    <div style="color:orange">{{jjj}}</div>
+    <div style="color:green">{{msg}}</div>
+    <div style="color:green">{{hhh}}</div>
+    <div style="color:red">{{yt}}</div>
+    <form action="/zx2/" method="post">
+        {% csrf_token %}
+        <div>
+            <h1 class="mx-auto input-group flex-nowrap w-50 mx-auto fw-lighter" style="margin-top:150px">注销账号</h1>
+
+            <div class="input-group flex-nowrap w-50 mx-auto" style="margin-top:10px">
+                <input type="text" name="userid" class="form-control border-secondary" placeholder="请输入账号" aria-label="Username"
+                       aria-describedby="addon-wrapping">
+            </div>
+            <div class="input-group flex-nowrap w-50 mx-auto" style="margin-top:10px">
+                <input type="password" name="pass_word" class="form-control border-secondary" placeholder="请输入密码" aria-label="Username"
+                       aria-describedby="addon-wrapping">
+            </div>
+            </div>
+            <div class="input-group flex-nowrap w-50 mx-auto" style="margin-top:10px">
+                <input type="text" name="code" class="form-control border-secondary" placeholder="请输入验证码" aria-label="Username"
+                       aria-describedby="addon-wrapping">
+            </div>
+            <br>
+        </div>
+        <div style="color:blue">验证码:{{code}}</div>
+        <div class="d-grid gap-2 col-6 mx-auto">
+            <button class="btn btn-primary" type="submit">点击注销</button>
+    </div>
+    </form>
+    <div style="color:red">{{nn}}</div>
+</main>
+<script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

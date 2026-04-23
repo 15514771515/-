@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>blog</title>
+  <link rel="stylesheet" href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}">
+  <style>
+    body{
+        background-color:#DFE1E5
+    }
+    .container{
+        background-color:white;
+        margin-top:10px;
+    }
+    .card-text{
+        height:100px;
+        -webkit-line-clamp:2;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+  .btn-bd-primary {
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #{shade-color($bd-violet, 10%)};
+        --bs-btn-hover-border-color: #{shade-color($bd-violet, 10%)};
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #{shade-color($bd-violet, 20%)};
+        --bs-btn-active-border-color: #{shade-color($bd-violet, 20%)};
+}
+
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary border">
+  <div class="container">
+    <a class="navbar-brand" href="#"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/index/">首页</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/sen/">发布博客</a>
+        </li>
+        <li class="nav-item">
+          <a style="color:green" class="nav-link" href="#">{{msg}} 在线</a>
+        </li>
+
+        <!--        <li class="nav-item dropdown">-->
+        <!--          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">-->
+        <!--            Dropdown-->
+        <!--          </a>-->
+        <!--          <ul class="dropdown-menu">-->
+        <!--            <li><a class="dropdown-item" href="#">Action</a></li>-->
+        <!--            <li><a class="dropdown-item" href="#">Another action</a></li>-->
+        <!--            <li><hr class="dropdown-divider"></li>-->
+        <!--            <li><a class="dropdown-item" href="#">Something else here</a></li>-->
+        <!--          </ul>-->
+        <!--        </li>-->
+        <!--        <li class="nav-item">-->
+        <!--          <a class="nav-link disabled" aria-disabled="true">Disabled</a>-->
+        <!--        </li>-->
+      </ul>
+      <form class="d-flex" role="search">
+        <!--        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>-->
+
+       <a href="/cen/" class="btn btn-outline-primary">个人主页</a>
+      </form>
+    </div>
+  </div>
+</nav>
+<main class="container shadow p-3 mb-5 bg-body-tertiary rounded">
+  <div style="color:green">{{dd}}</div>
+  <div class="row row-cols-2">
+    <div><h1>博客列表</h1></div>
+    <div></div>
+    <!--        ==========================================-->
+    {% for i in jj %}
+    <div class="col mt-3">
+      <div class="card">
+
+        <div class="fw-lighter ps-3 pt-2">
+          发布人:{{i.name}}
+        </div>
+        <hr>
+
+        <div class="card-body">
+          <h5 class="card-title text-truncate"><a href="/det/?name={{i.name}}&cat={{i.cate}}&conte={{i.content}}&tit={{i.title}}&time={{i.time1}}&">{{i.title}}</a></h5>
+          <div>类别:{{i.cate}}</div>
+          <p class="card-text text text-clamp" style="text-overflow:ellipsis;height:80px;">
+            {{i.content}}
+          </p>
+
+        </div>
+        <div class="card-footer text-body-secondary d-flex justify-content-between">
+          <span>发布时间:{{i.time1|date:"Y年m月d日 H:i"}}</span>
+          {% if i.name == msg %}
+          <form action="/pd/" method="post" onsubmit="return confirm('确定要删除这条博客?')">
+            {% csrf_token %}
+            <input name="name" type="hidden" value="{{msg}}">
+            <input name="content" type="hidden" value="{{i.content}}">
+            <input name="title" type="hidden" value="{{i.title}}">
+            <input name="cate" type="hidden" value="{{i.cate}}">
+            <button type="submit" class="btn btn-sm btn-primary">删除</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+    <!--        ====================================================-->
+    {% endfor %}
+  </div>
+</main>
+</body>
+</html>

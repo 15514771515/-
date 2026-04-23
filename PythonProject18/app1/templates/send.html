@@ -1,0 +1,108 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}">
+    <style>
+
+        body{
+            background-color:#DFE1E5
+        }
+        .container{
+            background-color:white;
+            margin-top:10px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary border">
+    <div class="container">
+        <a class="navbar-brand" href="#"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="/index/">首页</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/sen/">发布博客</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">未登录</a>
+                </li>
+                <!--        <li class="nav-item dropdown">-->
+                <!--          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">-->
+                <!--            Dropdown-->
+                <!--          </a>-->
+                <!--          <ul class="dropdown-menu">-->
+                <!--            <li><a class="dropdown-item" href="#">Action</a></li>-->
+                <!--            <li><a class="dropdown-item" href="#">Another action</a></li>-->
+                <!--            <li><hr class="dropdown-divider"></li>-->
+                <!--            <li><a class="dropdown-item" href="#">Something else here</a></li>-->
+                <!--          </ul>-->
+                <!--        </li>-->
+                <!--        <li class="nav-item">-->
+                <!--          <a class="nav-link disabled" aria-disabled="true">Disabled</a>-->
+                <!--        </li>-->
+            </ul>
+            <form class="d-flex" role="search">
+                <!--        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>-->
+
+                <a class="btn btn-outline-success" href="/login/">登录</a>
+                <a class="btn btn-primary" href="/res/">注册</a>
+            </form>
+        </div>
+    </div>
+</nav>
+<main class="container mt-3" style="background-color:white;padding:30px;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+    <h1>发布博客</h1>
+    <hr>
+    <form action="/index/" method="post">
+        {% csrf_token %}
+        <div class="input-group">
+
+            <input name="title" type="text" class="form-control" placeholder="请输入标题" aria-label="Username"
+                   aria-describedby="visible-addon">
+            <input type="text" class="form-control d-none" placeholder="Hidden input" aria-label="Hidden input"
+                   aria-describedby="visible-addon">
+        </div>
+        <br>
+        <div>
+            <div>分类</div>
+            <select name="cate" class="form-select" aria-label="Default select example">
+                <option selected>python</option>
+                <option value="1">java</option>
+                <option value="2">c</option>
+                <option value="3">c++</option>
+                <option value="3">c#</option>
+                <option value="3">php</option>
+                <option value="3">html/css</option>
+                <option value="3">javascript</option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <div>内容</div>
+            <div class="form-floating">
+            <textarea name="content" class="form-control" placeholder="在这里输入内容" id="floatingTextarea2"
+                      style="height: 100px"></textarea>
+                <label for="floatingTextarea2">在这里输入内容</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success my-3" style="float:right">提交</button>
+        <br>
+        <br>
+    </form>
+</main>
+<script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
